@@ -15,7 +15,7 @@ const cols = 45;
 const cellWidth = canvas.width / cols;
 const cellHeight = canvas.height / rows;
 
-let grid = createGrid();
+let grid = LifeCore.createGrid(rows, cols);
 let running = false;
 let timer = null;
 let painting = false;
@@ -23,14 +23,11 @@ let paintValue = true;
 let generation = 0;
 
 function createGrid() {
-  return Array.from({ length: rows }, () => Array(cols).fill(false));
+  return LifeCore.createGrid(rows, cols);
 }
 
 function countLiving() {
-  return grid.reduce(
-    (total, row) => total + row.reduce((sum, cell) => sum + Number(cell), 0),
-    0
-  );
+  return LifeCore.countLiving(grid);
 }
 
 function updateStatus() {
@@ -75,41 +72,7 @@ function draw() {
 }
 
 function nextGeneration() {
-  const next = createGrid();
-
-  for (let row = 0; row < rows; row += 1) {
-    for (let col = 0; col < cols; col += 1) {
-      let neighbors = 0;
-      for (let rowOffset = -1; rowOffset <= 1; rowOffset += 1) {
-        for (let colOffset = -1; colOffset <= 1; colOffset += 1) {
-          if (rowOffset === 0 && colOffset === 0) continue;
-          const neighborRow = row + rowOffset;
-          const neighborCol = col + colOffset;
-          const wrappedRow = wrapInput.checked
-            ? (neighborRow + rows) % rows
-            : neighborRow;
-          const wrappedCol = wrapInput.checked
-            ? (neighborCol + cols) % cols
-            : neighborCol;
-          if (
-            wrappedRow >= 0 &&
-            wrappedRow < rows &&
-            wrappedCol >= 0 &&
-            wrappedCol < cols &&
-            grid[wrappedRow][wrappedCol]
-          ) {
-            neighbors += 1;
-          }
-        }
-      }
-
-      next[row][col] = grid[row][col]
-        ? neighbors === 2 || neighbors === 3
-        : neighbors === 3;
-    }
-  }
-
-  grid = next;
+  grid = LifeCore.nextGeneration(grid, rows, cols, wrapInput.checked);
   generation += 1;
   draw();
 }
