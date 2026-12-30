@@ -8,6 +8,7 @@ const status = document.getElementById("status");
 const presetSelect = document.getElementById("preset");
 const speedInput = document.getElementById("speed");
 const wrapInput = document.getElementById("wrap");
+const themeSelect = document.getElementById("theme");
 
 const rows = 30;
 const cols = 45;
@@ -240,5 +241,34 @@ canvas.addEventListener("pointerup", () => {
 canvas.addEventListener("pointercancel", () => {
   painting = false;
 });
+
+themeSelect.addEventListener("change", () => {
+  document.body.dataset.theme = themeSelect.value;
+  localStorage.setItem("game-of-life-theme", themeSelect.value);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.target.matches("input, select")) return;
+
+  if (event.code === "Space") {
+    event.preventDefault();
+    setRunning(!running);
+  } else if (event.code === "Enter") {
+    event.preventDefault();
+    setRunning(false);
+    nextGeneration();
+  } else if (event.key.toLowerCase() === "t") {
+    const themes = ["midnight", "forest", "paper"];
+    const nextTheme = themes[(themes.indexOf(themeSelect.value) + 1) % themes.length];
+    themeSelect.value = nextTheme;
+    themeSelect.dispatchEvent(new Event("change"));
+  }
+});
+
+const savedTheme = localStorage.getItem("game-of-life-theme");
+if (savedTheme) {
+  themeSelect.value = savedTheme;
+  themeSelect.dispatchEvent(new Event("change"));
+}
 
 draw();

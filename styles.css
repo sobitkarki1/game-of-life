@@ -139,6 +139,54 @@ button.primary:hover {
   min-height: 38px;
 }
 
+.shortcut-hint {
+  margin: 10px 0 0;
+  color: #7888a6;
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
+body[data-theme="forest"] {
+  background: radial-gradient(circle at 50% 0%, rgba(39, 125, 96, 0.18), transparent 36rem), #07140f;
+}
+
+body[data-theme="forest"] .board-wrap {
+  background: #091711;
+  border-color: #244936;
+}
+
+body[data-theme="forest"] canvas {
+  filter: hue-rotate(105deg) saturate(0.85);
+}
+
+body[data-theme="paper"] {
+  color-scheme: light;
+  color: #1d2940;
+  background: radial-gradient(circle at 50% 0%, rgba(86, 112, 150, 0.12), transparent 36rem), #eef2f8;
+}
+
+body[data-theme="paper"] .board-wrap {
+  background: #e5ebf4;
+  border-color: #bac5d8;
+  box-shadow: 0 18px 50px rgba(54, 72, 99, 0.12);
+}
+
+body[data-theme="paper"] canvas {
+  filter: invert(0.92) hue-rotate(170deg) saturate(0.7);
+}
+
+body[data-theme="paper"] button,
+body[data-theme="paper"] .options select {
+  background: #ffffff;
+  color: #1d2940;
+  border-color: #bdc7d8;
+}
+
+body[data-theme="paper"] button.primary {
+  background: #4d64ac;
+  color: #ffffff;
+}
+
 @media (min-width: 901px) {
   .app {
     display: grid;
