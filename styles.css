@@ -109,6 +109,36 @@ button.primary:hover {
   font-size: 0.85rem;
 }
 
+.options {
+  display: grid;
+  gap: 7px;
+  margin-top: 14px;
+  color: #b2bfd8;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.options select,
+.options input[type="range"] {
+  width: 100%;
+}
+
+.options select {
+  min-height: 38px;
+  border: 1px solid #2c3a57;
+  border-radius: 7px;
+  background: #111827;
+  color: #eef3ff;
+  font: inherit;
+}
+
+.toggle-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+}
+
 @media (min-width: 901px) {
   .app {
     display: grid;
