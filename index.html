@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conway's Game of Life</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <p class="eyebrow">Conway's</p>
+        <h1>Game of Life</h1>
+      </header>
+
+      <section class="board-wrap" aria-label="Game of Life board">
+        <canvas id="board" width="900" height="600"></canvas>
+      </section>
+
+      <div class="controls" aria-label="Simulation controls">
+        <button id="toggle" class="primary" type="button">Start</button>
+        <button id="step" type="button">Step</button>
+        <button id="random" type="button">Random</button>
+        <button id="clear" type="button">Clear</button>
+      </div>
+
+      <p id="status" class="status" aria-live="polite">Paused - 0 living cells</p>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
